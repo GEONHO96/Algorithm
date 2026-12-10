@@ -13,16 +13,16 @@ public class Main {
         int N = Integer.parseInt(st.nextToken());
         int M = Integer.parseInt(st.nextToken());
         int[][] matrix = new int[M][2];
-        int[] friends = new int[N];
+        int[] friend = new int[N];
         for (int i = 0; i < M; i++) {
             st = new StringTokenizer(br.readLine());
             for (int j = 0; j < 2; j++) {
                 matrix[i][j] = Integer.parseInt(st.nextToken());
-                friends[matrix[i][j] - 1]++;
+                friend[matrix[i][j] - 1]++;
             }
         }
         for (int i = 0; i < N; i++) {
-            bw.write(friends[i] + "\n");
+            bw.write(friend[i] + "\n");
         }
         bw.flush();
         bw.close();
