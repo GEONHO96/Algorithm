@@ -9,7 +9,7 @@ public class Main {
     public static class Problem implements Comparable<Problem> {
         String title;
         int difficulty;
-        Problem (String title, int difficulty) {
+        Problem(String title, int difficulty) {
             this.title = title;
             this.difficulty = difficulty;
         }
