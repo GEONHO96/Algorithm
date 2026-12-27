@@ -10,12 +10,17 @@ public class Main {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
         StringTokenizer st = new StringTokenizer(br.readLine());
-        int p = Integer.parseInt(st.nextToken());
-        int v = Integer.parseInt(st.nextToken());
-        if (p < v * 0.2) bw.write("weak");
-        if (p >= v * 0.2 && p < v * 0.4) bw.write("normal");
-        if (p >= v * 0.4 && p < v * 0.6) bw.write("strong");
-        if (p >= v * 0.6) bw.write("very strong");
+        int px = Integer.parseInt(st.nextToken());
+        int rx = Integer.parseInt(st.nextToken());
+        if (rx * 0.2 > px) {
+            bw.write("weak");
+        } else if (rx * 0.4 > px) {
+            bw.write("normal");
+        } else if (rx * 0.6 > px) {
+            bw.write("strong");
+        } else {
+            bw.write("very strong");
+        }
         bw.flush();
         bw.close();
         br.close();
