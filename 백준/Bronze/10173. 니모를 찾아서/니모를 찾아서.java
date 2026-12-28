@@ -10,26 +10,10 @@ public class Main {
         BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
         while (true) {
             String S = br.readLine();
-            int len = S.length();
-            String newS = "";
-            boolean satisfied = false;
             if (S.equals("EOI")) {
                 break;
             }
-            for (int i = 0; i < len; i++) {
-                if (S.charAt(i) >= 'A' && S.charAt(i) <= 'Z') {
-                    newS += Character.toLowerCase(S.charAt(i));
-                } else {
-                    newS += S.charAt(i);
-                }
-            }
-            for (int i = 0; i <= len - 4; i++) {
-                if (newS.substring(i, i + 4).equals("nemo")) {
-                    satisfied = true;
-                    break;
-                }
-            }
-            bw.write(satisfied ? "Found\n" : "Missing\n");
+            bw.write(S.toLowerCase().contains("nemo") ? "Found\n" : "Missing\n");
         }
         bw.flush();
         bw.close();
