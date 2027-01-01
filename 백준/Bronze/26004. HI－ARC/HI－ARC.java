@@ -10,22 +10,17 @@ public class Main {
         BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
         int N = Integer.parseInt(br.readLine());
         String S = br.readLine();
-        int cntH = 0;
-        int cntI = 0;
-        int cntA = 0;
-        int cntR = 0;
-        int cntC = 0;
-        int min = 0;
+        int[] count = new int[26];
         for (int i = 0; i < N; i++) {
-            if (S.charAt(i) == 'H') cntH++;
-            if (S.charAt(i) == 'I') cntI++;
-            if (S.charAt(i) == 'A') cntA++;
-            if (S.charAt(i) == 'R') cntR++;
-            if (S.charAt(i) == 'C') cntC++;
+            count[S.charAt(i) - 'A']++;
         }
-        min = Math.min(cntH, Math.min(cntI, Math.min(cntA, Math.min(cntR, cntC))));
+        int min = Integer.MAX_VALUE;
+        for (char c : "HIARC".toCharArray()) {
+            min = Math.min(min, count[c - 'A']);
+        }
         bw.write(String.valueOf(min));
         bw.flush();
         bw.close();
+        br.close();
     }
 }
